@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html lang="">
+	<head>
+		<title>Upload</title>
+		<link rel="icon" type="image/x-icon" href="images/vespera_logo.ico">
+		<link rel="stylesheet" href="css_folder/general.css">
+		<link rel="stylesheet" href="css_folder/animation.css">
+		<link rel="stylesheet" href="css_folder/upload.css">
+		<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+	</head>
+	<body>
+		<nav class="top_bar">
+			<img src="images/vespera_logo.jpeg" style="width:60px;height:60px;border-radius:10px;margin:10px;" align="right">
+			<a href="Exoplanet_management_portal.html"><button class="top_buttons">
+				<img src="images/home_page_image.png" style="width:20px;height:20px;">
+				Main Page
+			</button></a>
+			<a href="data.html"><button class="top_buttons" style="margin-left: 10%;">
+				NASA Data
+			</button></a>
+			<a href="upload.html"><button class="top_buttons", style="margin-left: 20%;">
+				Upload Data
+			</button></a>
+			<a href="about.html"><button class="top_buttons", style="margin-left: 40%;" >
+				About Us
+			</button></a>
+			<a href="compare.html"><button class="top_buttons", style="margin-left: 30%;" >
+				Compare 
+			</button></a>
+		</nav>
+		<div>
+			<span class="star"></span>
+			<span class="star"></span>
+		</div>
+        <img src="images/vespera_logo_colorful-removebg-preview.png" style="position: fixed;opacity: 0.1; left: -100px;top: -200px;;height:1500px;width: 1500px;z-index: -1;"  >
+		<section style="margin:80px;margin-bottom:0;height:100%;width:85%;padding:50px;color: white;font-family: Arial, Helvetica, sans-serif;">
+			<h1>Exoplanet Classifier</h1>
+			<ul>
+				<li><a href="/static/Predictions/CandidatePredictionsK2.csv">CandidatePredictionsK2.csv</a></li>
+				<li><a href="/static/Predictions/CandidatePredictionsTess.csv">ConfirmedPredictionsTess.csv</a></li>
+				<li><a href="/static/Predictions/CandidatePredictionsKepler.csv">CandidatePredictionsKepler.csv</a></li>
+			</ul>
+			<form method="post" enctype="multipart/form-data">
+       			<select name="dataset" required>
+					<option value="none" selected disabled hidden>Select a dataset</option>
+            		<option value="k2">K2</option>
+            		<option value="kepler">Kepler</option>
+            		<option value="tess">TESS</option>
+        		</select>
+				<br>
+				<br>
+        		<select name="model_choice" required>
+					<option value="none" selected disabled hidden>Select a model</option>
+            		<option value="logreg">Logistic Regression</option>
+            		<option value="rf">Random Forest</option>
+            		<option value="svm">Support Vector Machine</option>
+            		<option value="xgb">XGBoost</option>
+        		</select>
+        		<br><br>
+        		<input type="file" class="file_input" name="file" required>
+        		<button type="submit" class="run_model">Run Model</button>
+			</form>
+			{% if csv_file and txt_file %}
+        <p> Model Doğruluğu: {{ (accuracy * 100) | round(2) }}%</p>
+		<ul>
+			<li><p><a href="{{ url_for('download_file', filename=csv_file) }}">Tahminleri CSV indir</a></p></li>
+			<li><p><a href="{{ url_for('download_file', filename=csv_filewP) }}">Tahminleri(Olasılıklı) CSV indir</a></p></li>
+			<li><p><a href="{{ url_for('download_file', filename=txt_file) }}">Performans TXT indir</a></p></li>
+		</ul>
+        
+    {% endif %}
+
+    {% if pointscand or pointsconf %}
+        <h2>3D Gezegen Konumları ({{ dataset|upper }})</h2>
+        <div id="plotly-3d" style="width:100%;height:600px;"></div>
+        <script>
+            const pointscand = {{ pointscand|safe }};
+            const pointsconf = {{ pointsconf|safe }};
+
+            const traceCand = {
+                x: pointscand.map(p => p.x),
+                y: pointscand.map(p => p.y),
+                z: pointscand.map(p => p.z),
+                text: pointscand.map(p => p.name),
+                mode: 'markers',
+                type: 'scatter3d',
+                marker: { size: 3, color: 'blue' },
+                name: "Candidates"
+            };
+
+            const traceConf = {
+                x: pointsconf.map(p => p.x),
+                y: pointsconf.map(p => p.y),
+                z: pointsconf.map(p => p.z),
+                text: pointsconf.map(p => p.name),
+                mode: 'markers',
+                type: 'scatter3d',
+                marker: { size: 3, color: 'red' },
+                name: "Confirmed"
+            };
+
+            const layout = {
+                scene: {
+                    xaxis: { title: 'X (pc)' },
+                    yaxis: { title: 'Y (pc)' },
+                    zaxis: { title: 'Z (pc)' }
+                },
+                margin: { l: 0, r: 0, b: 0, t: 0 }
+            };
+
+            const plotDiv = document.getElementById('plotly-3d');
+            Plotly.newPlot(plotDiv, [traceCand, traceConf], layout);
+        </script>
+    {% endif %}
+
+
+
+		</section>
+        <footer>
+			<h1 style="font-size: 10pt;">Builded for NASA Space Apps 2025 </h1>
+			<h2 style="font-size: 10pt;"> By Vespera™</h2>
+			<p style="font-size: 8pt;">Omer Akhan , Ayaz Buyukterzi<br>Ruzgar Kusakli , Baris Canbolat , Eren Sapci , Ata Orkun Coskun</p>
+
+		</footer>
+	
+	</body>
+</html>

@@ -1,0 +1,62 @@
+.box_p{
+    border-color: rgba(255,255,255, 1);
+    border-width: 1px;
+    border-radius: 10px;
+    background-color: rgba(255,255,255, 0.2);
+    width: 60%;
+    padding: 20px;
+    font-size: 14pt;
+    font-family: Arial, Helvetica, sans-serif;
+    position: relative;
+}
+.info_box{
+    border-color: rgba(255, 255, 255, 0.3);
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 10px;
+    background-image: radial-gradient(rgba(255,255,255,0.1), rgba(0,0,0,0.1));
+    width: 25%;
+    padding: 20px;
+    font-size: 10pt;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    
+    height: 20%;
+}
+.space_missions{
+    border-color: rgba(255, 255, 255, 0.5);
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 10px;
+    background-image: linear-gradient(to bottom right ,rgb(255,200,255,0.15), rgba(0,0,50,0.15));
+    width: auto;
+    padding: 20px;
+    font-size: 10pt;
+    font-family: Arial, Helvetica, sans-serif;
+    position: relative;
+    color: white;
+    margin-left: 10%;
+    margin-right: 10%;
+    margin-top: 1%;
+    margin-bottom: 1%;
+    height:auto;
+    text-align: left;
+    padding-left: 5%;
+}
+.data_upload{
+    background-color: rgba(50,50,50,1);
+    background-image:  radial-gradient(circle, rgba(70,0,120,0.8),rgba(100, 0, 150, 0.8));
+    border: solid rgba(150,150,150,1);
+    border-width:1;
+    border-radius: 10px;
+    color: white;
+    font-size: 14pt;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 15px;
+    width: 200px;
+    margin: 20px;
+    transition-duration: 0.4s;
+}
+.data_upload:hover{
+    background-color: rgba(0,0,0,0.8);
+}

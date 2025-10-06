@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>Compare Models</title>
+		<link rel="icon" type="image/x-icon" href="images/vespera_logo.ico">
+		<link rel="stylesheet" href="css_folder/general.css">
+		<link rel="stylesheet" href="css_folder/animation.css">
+        <link rel="stylesheet" href="css_folder/upload.css">
+	</head>
+	<body>
+		<nav class="top_bar">
+			<img src="images/vespera_logo.jpeg" style="width:60px;height:60px;border-radius:10px;margin:10px;" align="right">
+			<a href="Exoplanet_management_portal.html"><button class="top_buttons">
+				<img src="images/home_page_image.png" style="width:20px;height:20px;">
+				Main Page
+			</button></a>
+			<a href="data.html"><button class="top_buttons" style="margin-left: 10%;">
+				NASA Data
+			</button></a>
+			<a href="upload.html"><button class="top_buttons", style="margin-left: 20%;">
+				Upload Data
+			</button></a>
+            <a href="compare.html"><button class="top_buttons", style="margin-left: 30%;" >
+				Compare
+			</button></a>
+			<a href="about.html"><button class="top_buttons", style="margin-left: 40%;" >
+				About Us
+			</button></a>
+            
+			
+		</nav>
+		<div>
+			<span class="star"></span>
+			<span class="star"></span>
+			
+		</div>
+		<img src="images/vespera_logo_colorful-removebg-preview.png" style="position: fixed;opacity: 0.1; left: -100px;top: -200px;;height:1500px;width: 1500px;z-index: -1;"  >
+		<section style="font-family:Arial, Helvetica, sans-serif;color:white;margin:80px;margin-bottom:0;height:100%;width:85%;padding:50px;">
+		    <h1>Model Comparrison</h1>
+            <form method="post" enctype="multipart/form-data">
+                <p>Choose Dataset:</p>
+                <select name="dataset_compare" required>
+                    <option value="k2">K2</option>
+                    <option value="kepler">Kepler</option>
+                    <option value="tess">TESS</option>
+                </select>
+                <br><br>
+                <input type="file" class="file_input" name="file_compare" required>
+                <button type="submit" class="run_model">Karşılaştır</button>
+            </form>
+    
+
+            {% if comparison_table %}
+                <h3>Accuracy Comparrison</h3>
+                {{ comparison_table|safe }}
+            {% endif %}
+		</section>
+        <div style="height: 200px;"></div>
+		<footer>
+			<h1 style="font-size: 10pt;">Builded for NASA Space Apps 2025 </h1>
+			<h2 style="font-size: 10pt;"> By Vespera™</h2>
+			<p style="font-size: 8pt;">Omer Akhan , Ayaz Buyukterzi<br>Ruzgar Kusakli , Baris Canbolat , Eren Sapci , Ata Orkun Coskun</p>
+
+		</footer>
+	
+	</body>
+</html>
